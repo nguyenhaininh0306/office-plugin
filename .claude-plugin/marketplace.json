@@ -1,0 +1,13 @@
+{
+  "name": "office-plugin",
+  "owner": { "name": "nguyenhaininh0306" },
+  "metadata": { "description": "Plugin Claude của nguyenhaininh0306" },
+  "plugins": [
+    {
+      "name": "phong-ban-phan-mem",
+      "source": "./plugins/phong-ban-phan-mem",
+      "description": "Phòng ban phần mềm 7 agent: PM (Opus) điều phối BA, Designer, FE, BE, QC, Tester (Sonnet); GitHub + Figma.",
+      "version": "0.2.0"
+    }
+  ]
+}

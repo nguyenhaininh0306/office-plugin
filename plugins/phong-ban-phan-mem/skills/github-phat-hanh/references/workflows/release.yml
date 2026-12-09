@@ -1,0 +1,18 @@
+# Sao chép vào .github/workflows/release.yml
+# release-please đọc Conventional Commits, tự mở Release PR, tạo tag + GitHub Release khi merge Release PR.
+name: Release
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          release-type: node   # đổi theo stack: python, go, simple...
