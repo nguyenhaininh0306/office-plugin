@@ -7,7 +7,7 @@
       "name": "phong-ban-phan-mem",
       "source": "./plugins/phong-ban-phan-mem",
       "description": "Phòng ban phần mềm 7 agent: PM, QC, Tester (Opus); BA, Designer, FE, BE (Sonnet); Designer cowork Gemini Neon; GitHub + Figma.",
-      "version": "0.3.1"
+      "version": "0.3.2"
     }
   ]
 }

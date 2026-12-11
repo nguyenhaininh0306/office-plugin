@@ -9,7 +9,7 @@ description: >
   and images (hero, illustrations, backgrounds, app icon) via Gemini image generation (automatically
   via API key, or through the owner's Gemini Pro account in relay mode), then review and integrate them.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Cowork với Gemini 4 Neon
@@ -28,8 +28,9 @@ Tạo `design/gemini/<task-id>/brief.md`, **tự chứa** (Gemini không đọc 
 - Bối cảnh sản phẩm, người dùng, 3 tính từ cảm xúc, hướng thẩm mỹ đã chọn (theo skill `design-he-thong`).
 - Yêu cầu màn hình: tóm tắt từ `docs/requirements/`, danh sách màn, trạng thái cần có (default/hover/focus/disabled/loading/empty/error/success).
 - Ràng buộc: dán nội dung `design/tokens.json` nếu đã có (bắt buộc tuân thủ), luật chống "một màu", tương phản WCAG AA, breakpoint 360/768/1280/1920, light + dark.
+- **Stack giao diện của dự án** (để mockup khớp với code FE sẽ viết). Lấy theo thứ tự: `.department/config.md` → `package.json` (cả `package.json` trong `apps/*`, `packages/*`, `frontend/`, `web/` nếu là monorepo) → file cấu hình (`tailwind.config.*`, `components.json` của shadcn/ui, `postcss.config.*`). Chỉ ghi vào brief tên và phiên bản chính của: framework (React, Next.js, Vue, Nuxt, Svelte, Angular…), CSS (Tailwind 3 hay 4, CSS Modules, styled-components, Sass…), thư viện component (shadcn/ui, Radix, MUI, Ant Design, Chakra, Mantine, Headless UI…), bộ icon (lucide-react, Phosphor, Heroicons…), animation (framer-motion/motion…), font đang nạp. **Không dán nguyên** `package.json`, lockfile hay mã nguồn, và không đưa biến môi trường, URL nội bộ hay khóa bí mật vào brief. Dự án chưa có code thì ghi stack dự kiến trong config, không có nữa thì ghi "Chưa chốt, dùng HTML + Tailwind".
 - Đầu ra yêu cầu Gemini trả, **đúng định dạng**:
-  - Mỗi màn một file HTML tĩnh tự chứa (Tailwind CDN được phép), bọc trong khối ```html có dòng đầu là `<!-- file: <ten-man>.html -->`.
+  - Mỗi màn một file HTML tĩnh tự chứa (Tailwind CDN được phép), bọc trong khối ```html có dòng đầu là `<!-- file: <ten-man>.html -->`. Bám theo stack ở trên: dự án dùng Tailwind thì dùng class Tailwind đúng phiên bản; có thư viện component thì dựng theo cấu trúc và tên component của thư viện đó (vd. ghi chú `<!-- shadcn: Card, Button variant="outline" -->` cạnh khối tương ứng); icon lấy đúng tên trong bộ icon của dự án.
   - Một khối ```json `tokens` nếu đề xuất token mới.
   - Một đoạn ngắn giải thích concept và lý do chọn màu.
 - Mục **Ảnh cần tạo** nếu màn hình cần ảnh (xem Bước 1b). Không có thì ghi "Không có".
@@ -81,7 +82,7 @@ Nếu brief chỉ có ảnh (không cần mockup), bỏ dòng A/B và chỉ gi�
 
 ## Bước 3: Review và hợp nhất (sau khi có `response.md`)
 1. Tách từng khối `<!-- file: ... -->` thành `design/mockups/<ten-man>.html`; khối `tokens` đối chiếu với `design/tokens.json`.
-2. Review như một art director: đúng brief, đúng tokens, không "AI slop", đủ trạng thái, responsive. Chạy `scripts/contrast_check.py` của skill `design-he-thong` cho các cặp màu.
+2. Review như một art director: đúng brief, đúng tokens, đúng stack giao diện (class, component, icon có thật trong thư viện dự án; chỗ nào Gemini dùng component/icon không có thì đổi sang cái tương đương và ghi chú cho FE), không "AI slop", đủ trạng thái, responsive. Chạy `scripts/contrast_check.py` của skill `design-he-thong` cho các cặp màu.
 3. Sửa trực tiếp chỗ lệch (ưu tiên giữ ý tưởng hay của Gemini), ghi vào `design/DESIGN.md` mục "Cowork Gemini": phương án Gemini đề xuất, cái giữ, cái sửa và vì sao.
 3b. **Ảnh:** với từng dòng trong bảng ảnh, mở file và kiểm tra: đúng chủ thể, đúng bảng màu, đúng tỷ lệ, không có chữ hay watermark lạ, đủ độ phân giải (hero ≥ 1920 px ngang). Ảnh đạt → chép sang `design/assets/images/` (giữ tên) và thay placeholder trong mockup bằng đường dẫn đó. Ghi vào `design/DESIGN.md` mục "Ảnh": tên file, nơi dùng, alt text tiếng Việt, prompt đã dùng, ghi chú "tạo bằng Gemini". Ảnh thiếu hoặc không đạt → giữ placeholder có kích thước đúng, viết lại prompt cụ thể hơn trong `brief-v2.md`.
 4. Nếu bản của Gemini kém nhiều: viết `brief-v2.md` nêu lỗi cụ thể và lặp lại (tối đa 2 vòng), sau đó tự hoàn thiện.
