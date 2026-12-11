@@ -11,7 +11,7 @@ description: |
   Mọi PR phải qua QC trước khi merge.
   </commentary>
   </example>
-model: sonnet
+model: claude-opus-5-5
 color: yellow
 ---
 

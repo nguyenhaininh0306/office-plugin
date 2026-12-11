@@ -11,7 +11,7 @@ description: |
   Code giao diện là việc của frontend-dev.
   </commentary>
   </example>
-model: sonnet
+model: claude-sonnet-5-5
 color: green
 ---
 

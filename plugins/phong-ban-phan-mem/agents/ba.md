@@ -11,7 +11,7 @@ description: |
   Phân tích yêu cầu là việc của BA.
   </commentary>
   </example>
-model: sonnet
+model: claude-sonnet-5-5
 color: cyan
 ---
 

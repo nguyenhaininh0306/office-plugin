@@ -20,7 +20,7 @@ description: |
   Quyết định go/no-go release thuộc về PM.
   </commentary>
   </example>
-model: opus
+model: claude-opus-5-5
 color: magenta
 ---
 

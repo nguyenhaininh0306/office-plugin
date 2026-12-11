@@ -11,7 +11,7 @@ description: |
   Kiểm thử động và E2E là việc của tester.
   </commentary>
   </example>
-model: sonnet
+model: claude-opus-5-5
 color: red
 ---
 

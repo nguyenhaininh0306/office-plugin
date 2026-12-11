@@ -13,7 +13,7 @@ metadata:
 
 Nếu phiên hiện tại chính là agent `pm` (khởi động bằng `claude --agent phong-ban-phan-mem:pm`), bỏ qua việc gọi agent `pm` ở Bước 1 và 4: tự lập kế hoạch, tự review, và trực tiếp gọi các agent còn lại theo các bước dưới đây.
 
-Đây là quy trình chính. Người dùng ra lệnh cho PM; PM (agent `pm`, model Opus) lên kế hoạch và review; phiên hiện tại đóng vai **điều phối viên** phát việc cho các agent Sonnet theo đúng kế hoạch của PM. Lý do: một subagent không thể tự gọi subagent khác, nên điều phối viên là "cánh tay" của PM.
+Đây là quy trình chính. Người dùng ra lệnh cho PM; PM (agent `pm`, model Opus) lên kế hoạch và review; phiên hiện tại đóng vai **điều phối viên** phát việc cho các agent khác (QC, Tester dùng Opus; BA, Designer, FE, BE dùng Sonnet) theo đúng kế hoạch của PM. Lý do: một subagent không thể tự gọi subagent khác, nên điều phối viên là "cánh tay" của PM.
 
 ## Bước 0: Chuẩn bị
 1. Kiểm tra dự án đã có `.department/config.md` chưa. Nếu chưa, chạy skill `khoi-tao-phong-ban` trước (hỏi ngắn gọn stack, repo, nơi deploy).
@@ -30,6 +30,7 @@ Với mỗi phase theo thứ tự:
 - Gọi agent tương ứng (`ba`, `designer`, `frontend-dev`, `backend-dev`, `qc`, `tester`) với prompt **tự chứa**: id task, `instructions`, `inputs`, `deliverables`, `acceptance_criteria`, và nhắc đọc `.department/config.md`.
 - Task trong phase có `"parallel": true` → gọi các agent đồng thời trong cùng một lượt.
 - Ghi kết quả từng agent vào `.department/board.md` (trạng thái, link PR, file, verdict).
+- **Designer trả `TRẠNG THÁI: CHỜ GEMINI`** (skill `gemini-neon`, chế độ relay qua gói Gemini Pro): ghi task là `Chờ Gemini` trên board, hiển thị nguyên khối hướng dẫn đó cho người dùng và dừng phase design (các task không phụ thuộc design vẫn chạy tiếp). Khi người dùng nhắn "Gemini xong <task-id>" → gọi lại `designer` với cùng task + "response.md đã có, làm Bước 3 của skill gemini-neon". Không tự gọi `agy`/`gemini` thay người dùng.
 
 ## Bước 3: Vòng chất lượng (không được bỏ)
 1. Sau khi dev mở PR → gọi `qc`. Nếu `CHANGES_REQUESTED` → giao lỗi về đúng dev → lặp lại QC.
