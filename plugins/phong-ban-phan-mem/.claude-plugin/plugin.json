@@ -1,6 +1,6 @@
 {
   "name": "phong-ban-phan-mem",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Phòng ban phần mềm gồm 7 agent: PM, QC, Tester (Opus) cùng BA, Designer, Senior Frontend, Senior Backend (Sonnet); Designer cowork với Gemini 4 Neon. Có cổng chất lượng chặt chẽ, kết nối GitHub (push, PR, deploy, release) và Figma.",
   "author": {
     "name": "Owner"

@@ -40,7 +40,7 @@ Ghi chú kỹ thuật: subagent không gọi được subagent khác, nên phiê
 - **Deploy**: workflow mẫu dùng Vercel (secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`); có ghi chú thay bằng Netlify, Cloudflare, Docker/VPS, Fly.io.
 
 ## Cowork với Gemini 4 Neon (agent designer)
-Skill `gemini-neon`: designer viết brief tự chứa ở `design/gemini/<task>/brief.md`, Gemini 4 Neon vẽ mockup, designer review và hợp nhất vào `design/`.
+Skill `gemini-neon`: designer viết brief tự chứa ở `design/gemini/<task>/brief.md`, Gemini 4 Neon vẽ mockup **và tạo ảnh** (hero, minh họa, ảnh nền, icon app; designer viết sẵn prompt theo bảng màu), designer review và hợp nhất vào `design/`. Ảnh bạn tải từ Gemini về lưu vào `design/gemini/<task>/images/` đúng tên file trong brief.
 - **Mặc định: relay qua gói Gemini Pro.** Khi tới bước design, PM báo `CHỜ GEMINI`. Bạn mở `agy` (Antigravity CLI) trong thư mục dự án hoặc gemini.google.com, chọn Neon, cho nó làm theo brief và lưu kết quả vào `response.md`, rồi nhắn `Gemini xong <task>`. Claude không tự gọi Gemini bằng tài khoản Pro vì Google không cho công cụ bên thứ ba tự động dùng gói Pro cá nhân.
 - **Tự động (tùy chọn): API key.** Cài [gemini-api CLI](https://github.com/google-gemini/gemini-api-cli) (`iwr -useb https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.ps1 | iex`), tạo key có billing ở AI Studio, chạy `gemini-api auth login` (tự dán key, không dán vào chat). Khi `gemini-api whoami` chạy được, designer tự gọi `gemini-4-neon`. Tính tiền theo token, tách khỏi gói Pro.
 
